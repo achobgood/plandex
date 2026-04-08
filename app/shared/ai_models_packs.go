@@ -130,17 +130,17 @@ func init() {
 		Name:        "daily-driver",
 		Description: "A mix of models from Anthropic, OpenAI, and Google that balances speed, quality, and cost. Supports up to 2M context.",
 		ModelPackSchemaRoles: ModelPackSchemaRoles{
-			Planner: getModelRoleConfig(ModelRolePlanner, "anthropic/claude-sonnet-4",
+			Planner: getModelRoleConfig(ModelRolePlanner, "anthropic/claude-sonnet-4.6",
 				getLargeContextFallback(ModelRolePlanner, "google/gemini-2.5-pro",
 					getLargeContextFallback(ModelRolePlanner, "google/gemini-pro-1.5"),
 				),
 			),
-			Architect: Pointer(getModelRoleConfig(ModelRoleArchitect, "anthropic/claude-sonnet-4",
+			Architect: Pointer(getModelRoleConfig(ModelRoleArchitect, "anthropic/claude-sonnet-4.6",
 				getLargeContextFallback(ModelRoleArchitect, "google/gemini-2.5-pro",
 					getLargeContextFallback(ModelRoleArchitect, "google/gemini-pro-1.5"),
 				),
 			)),
-			Coder: Pointer(getModelRoleConfig(ModelRoleCoder, "anthropic/claude-sonnet-4",
+			Coder: Pointer(getModelRoleConfig(ModelRoleCoder, "anthropic/claude-sonnet-4.6",
 				getLargeContextFallback(ModelRoleCoder, "openai/gpt-4.1"),
 			)),
 			PlanSummary:      getModelRoleConfig(ModelRolePlanSummary, "openai/o4-mini-low"),
@@ -268,17 +268,17 @@ func init() {
 
 	AnthropicSchema = ModelPackSchema{
 		Name:        "anthropic",
-		Description: "Anthropic blend. Supports up to 180k context. Uses Claude Sonnet 4 for heavy lifting, Claude 3 Haiku for lighter tasks.",
+		Description: "Anthropic blend. Supports up to 180k context. Uses Claude Sonnet 4.6 for heavy lifting, Claude Haiku 4.5 for lighter tasks.",
 		ModelPackSchemaRoles: ModelPackSchemaRoles{
-			Planner:     getModelRoleConfig(ModelRolePlanner, "anthropic/claude-sonnet-4"),
-			Coder:       Pointer(getModelRoleConfig(ModelRoleCoder, "anthropic/claude-sonnet-4")),
-			PlanSummary: getModelRoleConfig(ModelRolePlanSummary, "anthropic/claude-3.5-haiku"),
-			Builder:     getModelRoleConfig(ModelRoleBuilder, "anthropic/claude-sonnet-4"),
+			Planner:     getModelRoleConfig(ModelRolePlanner, "anthropic/claude-sonnet-4.6"),
+			Coder:       Pointer(getModelRoleConfig(ModelRoleCoder, "anthropic/claude-sonnet-4.6")),
+			PlanSummary: getModelRoleConfig(ModelRolePlanSummary, "anthropic/claude-haiku-4.5"),
+			Builder:     getModelRoleConfig(ModelRoleBuilder, "anthropic/claude-sonnet-4.6"),
 			WholeFileBuilder: Pointer(getModelRoleConfig(ModelRoleWholeFileBuilder,
-				"anthropic/claude-sonnet-4")),
-			Namer:      getModelRoleConfig(ModelRoleName, "anthropic/claude-3.5-haiku"),
-			CommitMsg:  getModelRoleConfig(ModelRoleCommitMsg, "anthropic/claude-3.5-haiku"),
-			ExecStatus: getModelRoleConfig(ModelRoleExecStatus, "anthropic/claude-sonnet-4"),
+				"anthropic/claude-sonnet-4.6")),
+			Namer:      getModelRoleConfig(ModelRoleName, "anthropic/claude-haiku-4.5"),
+			CommitMsg:  getModelRoleConfig(ModelRoleCommitMsg, "anthropic/claude-haiku-4.5"),
+			ExecStatus: getModelRoleConfig(ModelRoleExecStatus, "anthropic/claude-sonnet-4.6"),
 		},
 	}
 
@@ -301,7 +301,7 @@ func init() {
 		Description: "Uses Gemini 2.5 Pro for planning, default models for other roles. Supports up to 1M input context.",
 		ModelPackSchemaRoles: ModelPackSchemaRoles{
 			Planner: getModelRoleConfig(ModelRolePlanner, "google/gemini-2.5-pro"),
-			Coder: Pointer(getModelRoleConfig(ModelRoleCoder, "anthropic/claude-sonnet-4",
+			Coder: Pointer(getModelRoleConfig(ModelRoleCoder, "anthropic/claude-sonnet-4.6",
 				getLargeContextFallback(ModelRoleCoder, "openai/gpt-4.1"),
 			)),
 			PlanSummary: getModelRoleConfig(ModelRolePlanSummary, "openai/o4-mini-low"),
@@ -316,10 +316,10 @@ func init() {
 
 	OpusPlannerSchema = ModelPackSchema{
 		Name:        "opus-planner",
-		Description: "Uses Claude Opus 4 for planning, default models for other roles. Supports up to 180k input context.",
+		Description: "Uses Claude Opus 4.6 for planning, default models for other roles. Supports up to 180k input context.",
 		ModelPackSchemaRoles: ModelPackSchemaRoles{
-			Planner: getModelRoleConfig(ModelRolePlanner, "anthropic/claude-opus-4"),
-			Coder: Pointer(getModelRoleConfig(ModelRoleCoder, "anthropic/claude-sonnet-4",
+			Planner: getModelRoleConfig(ModelRolePlanner, "anthropic/claude-opus-4.6"),
+			Coder: Pointer(getModelRoleConfig(ModelRoleCoder, "anthropic/claude-sonnet-4.6",
 				getLargeContextFallback(ModelRoleCoder, "openai/gpt-4.1"),
 			)),
 			PlanSummary: getModelRoleConfig(ModelRolePlanSummary, "openai/o4-mini-low"),
@@ -355,7 +355,7 @@ func init() {
 		Description: "Uses OpenAI o3-medium for planning, default models for other roles. Supports up to 160k input context.",
 		ModelPackSchemaRoles: ModelPackSchemaRoles{
 			Planner: getModelRoleConfig(ModelRolePlanner, "openai/o3-medium"),
-			Coder: Pointer(getModelRoleConfig(ModelRoleCoder, "anthropic/claude-sonnet-4",
+			Coder: Pointer(getModelRoleConfig(ModelRoleCoder, "anthropic/claude-sonnet-4.6",
 				getLargeContextFallback(ModelRoleCoder, "openai/gpt-4.1"),
 			)),
 			PlanSummary: getModelRoleConfig(ModelRolePlanSummary, "openai/o4-mini-low"),
@@ -373,7 +373,7 @@ func init() {
 		Description: "Uses DeepSeek R1 for planning, Qwen for light tasks, and default models for implementation. Supports up to 56k input context.",
 		ModelPackSchemaRoles: ModelPackSchemaRoles{
 			Planner:     getModelRoleConfig(ModelRolePlanner, "deepseek/r1"),
-			Coder:       Pointer(getModelRoleConfig(ModelRoleCoder, "anthropic/claude-sonnet-4")),
+			Coder:       Pointer(getModelRoleConfig(ModelRoleCoder, "anthropic/claude-sonnet-4.6")),
 			PlanSummary: getModelRoleConfig(ModelRolePlanSummary, "openai/o4-mini-low"),
 			Builder:     getModelRoleConfig(ModelRoleBuilder, "openai/o4-mini-medium"),
 			WholeFileBuilder: Pointer(getModelRoleConfig(ModelRoleWholeFileBuilder,
@@ -389,7 +389,7 @@ func init() {
 		Description: "Uses Perplexity Sonar for planning, Qwen for light tasks, and default models for implementation. Supports up to 97k input context.",
 		ModelPackSchemaRoles: ModelPackSchemaRoles{
 			Planner:     getModelRoleConfig(ModelRolePlanner, "perplexity/sonar-reasoning"),
-			Coder:       Pointer(getModelRoleConfig(ModelRoleCoder, "anthropic/claude-sonnet-4")),
+			Coder:       Pointer(getModelRoleConfig(ModelRoleCoder, "anthropic/claude-sonnet-4.6")),
 			PlanSummary: getModelRoleConfig(ModelRolePlanSummary, "openai/o4-mini-low"),
 			Builder:     getModelRoleConfig(ModelRoleBuilder, "openai/o4-mini-medium"),
 			WholeFileBuilder: Pointer(getModelRoleConfig(ModelRoleWholeFileBuilder,

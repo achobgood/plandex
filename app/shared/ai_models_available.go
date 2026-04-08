@@ -257,6 +257,57 @@ var BuiltInModels = []*BaseModelConfigSchema{
 		},
 	},
 	{
+		ModelTag:    "anthropic/claude-opus-4.6",
+		Publisher:   ModelPublisherAnthropic,
+		Description: "Anthropic Claude Opus 4.6",
+		BaseModelShared: BaseModelShared{
+			DefaultMaxConvoTokens: 15000, MaxTokens: 200000, MaxOutputTokens: 128000,
+			ReservedOutputTokens: 20000, SupportsCacheControl: true,
+			PreferredOutputFormat: ModelOutputFormatXml, SingleMessageNoSystemPrompt: true,
+			TokenEstimatePaddingPct: 0.10,
+		},
+		Variants: []BaseModelConfigVariant{
+			{IsBaseVariant: true},
+		},
+		Providers: []BaseModelUsesProvider{
+			{Provider: ModelProviderAnthropic, ModelName: "anthropic/claude-opus-4-6"},
+			{Provider: ModelProviderOpenRouter, ModelName: "anthropic/claude-opus-4.6"},
+		},
+	},
+	{
+		ModelTag:    "anthropic/claude-sonnet-4.6",
+		Publisher:   ModelPublisherAnthropic,
+		Description: "Anthropic Claude Sonnet 4.6",
+		BaseModelShared: BaseModelShared{
+			DefaultMaxConvoTokens: 15000, MaxTokens: 200000, MaxOutputTokens: 128000,
+			ReservedOutputTokens: 40000, SupportsCacheControl: true,
+			PreferredOutputFormat: ModelOutputFormatXml, SingleMessageNoSystemPrompt: true,
+			TokenEstimatePaddingPct: 0.10,
+		},
+		Variants: []BaseModelConfigVariant{
+			{IsBaseVariant: true},
+		},
+		Providers: []BaseModelUsesProvider{
+			{Provider: ModelProviderAnthropic, ModelName: "anthropic/claude-sonnet-4-6"},
+			{Provider: ModelProviderOpenRouter, ModelName: "anthropic/claude-sonnet-4.6"},
+		},
+	},
+	{
+		ModelTag:    "anthropic/claude-haiku-4.5",
+		Publisher:   ModelPublisherAnthropic,
+		Description: "Anthropic Claude Haiku 4.5",
+		BaseModelShared: BaseModelShared{
+			DefaultMaxConvoTokens: 15000, MaxTokens: 200000, MaxOutputTokens: 64000,
+			ReservedOutputTokens: 16000, SupportsCacheControl: true,
+			PreferredOutputFormat: ModelOutputFormatXml, SingleMessageNoSystemPrompt: true,
+			TokenEstimatePaddingPct: 0.10,
+		},
+		Providers: []BaseModelUsesProvider{
+			{Provider: ModelProviderAnthropic, ModelName: "anthropic/claude-haiku-4-5-20251001"},
+			{Provider: ModelProviderOpenRouter, ModelName: "anthropic/claude-haiku-4.5"},
+		},
+	},
+	{
 		ModelTag:    "google/gemini-pro-1.5",
 		Publisher:   ModelPublisherGoogle,
 		Description: "Google Gemini 1.5 Pro",
